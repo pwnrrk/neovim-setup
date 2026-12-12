@@ -167,7 +167,8 @@ transparent.setup({
     'EndOfBuffer',
   },
   extra_groups = {
-    'NotifyBackground'
+    "WinBar",
+    "WinBarNC",
   },
   exclude_groups = {},
   on_clear = function() end,
@@ -175,4 +176,6 @@ transparent.setup({
 transparent.clear_prefix("BufferLine")
 transparent.clear_prefix("NvimTree")
 transparent.clear_prefix("TabLine")
+transparent.clear_prefix("DropBar")
+
 
