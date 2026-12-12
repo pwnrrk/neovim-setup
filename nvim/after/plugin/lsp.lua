@@ -43,10 +43,6 @@ vim.api.nvim_create_autocmd("LspAttach", {
       })
     end
 
-    if client.server_capabilities.documentSymbolProvider then
-      navic.attach(client, buf)
-    end
-
     if client and client:supports_method("textDocument/inlayHint") then
       vim.lsp.inlay_hint.enable(true, { bufnr = args.buf })
     end
