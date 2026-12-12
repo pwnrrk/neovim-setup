@@ -12,7 +12,6 @@ require("mason-lspconfig").setup({
     "yamlls"
   },
 })
-local navic = require("nvim-navic")
 
 vim.api.nvim_create_autocmd("LspAttach", {
   callback = function(args)

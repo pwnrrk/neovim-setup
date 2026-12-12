@@ -21,21 +21,18 @@ return {
   },
   { "lukas-reineke/indent-blankline.nvim", main = "ibl", opts = {} },
   {
-    "utilyre/barbecue.nvim",
-    name = "barbecue",
-    version = "*",
+    'Bekaboo/dropbar.nvim',
+    -- optional, but required for fuzzy finder support
     dependencies = {
-      "SmiteshP/nvim-navic",
-      "nvim-tree/nvim-web-devicons",
+      'nvim-telescope/telescope-fzf-native.nvim',
+      build = 'make'
     },
-    opts = {
-      show_dirname = false,
-      show_basename = true,
-      show_modified = true,
-      symbols = {
-        separator = "  ",
-      },
-    },
+    config = function()
+      local dropbar_api = require('dropbar.api')
+      vim.keymap.set('n', '<Leader>;', dropbar_api.pick, { desc = 'Pick symbols in winbar' })
+      vim.keymap.set('n', '[;', dropbar_api.goto_context_start, { desc = 'Go to start of current context' })
+      vim.keymap.set('n', '];', dropbar_api.select_next_context, { desc = 'Select next context' })
+    end
   },
 
   -- Syntax & Parsing
