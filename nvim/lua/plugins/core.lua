@@ -4,6 +4,7 @@ return {
   { "nvim-tree/nvim-tree.lua" },
   { "nvim-tree/nvim-web-devicons" },
   { "akinsho/bufferline.nvim" },
+  { "xiyaowong/transparent.nvim" },
   {
     "folke/noice.nvim",
     event = "VeryLazy",

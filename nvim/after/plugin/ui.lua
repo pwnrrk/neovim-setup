@@ -13,7 +13,8 @@ local function get_hl(name, attr)
 end
 
 local colors = {
-  bg     = get_hl('TabLine', 'bg') or get_hl('Normal', 'bg') or '#1e1e1e',
+  -- bg     = get_hl('TabLine', 'bg') or get_hl('Normal', 'bg') or '#1e1e1e',
+  bg = '#00000000',
   fg     = get_hl('Normal', 'fg') or '#ffffff',
   fg_dim = get_hl('Comment', 'fg') or '#808080',
 }
@@ -131,3 +132,22 @@ local function copilot_ref()
 end
 
 vim.keymap.set({ "n", "x" }, "<leader>cr", copilot_ref, { desc = "Copy Copilot CLI file/range ref" })
+
+local transparent = require('transparent')
+transparent.setup({
+  groups = {
+    'Normal', 'NormalNC', 'Comment', 'Constant', 'Special', 'Identifier',
+    'Statement', 'PreProc', 'Type', 'Underlined', 'Todo', 'String', 'Function',
+    'Conditional', 'Repeat', 'Operator', 'Structure', 'LineNr', 'NonText',
+    'SignColumn', 'CursorLine', 'CursorLineNr', 'StatusLine', 'StatusLineNC',
+    'EndOfBuffer',
+  },
+  extra_groups = {
+    'NotifyBackground'
+  },
+  exclude_groups = {},
+  on_clear = function() end,
+})
+transparent.clear_prefix("BufferLine")
+transparent.clear_prefix("NvimTree")
+transparent.clear_prefix("TabLine")
