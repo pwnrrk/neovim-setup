@@ -9,7 +9,11 @@ require("mason-lspconfig").setup({
     "jsonls",
     "emmet_ls",
     "dockerls",
-    "yamlls"
+    "yamlls",
+    'rust_analyzer'
+  },
+  automatic_enable = {
+    exclude = { 'rust_analyzer' },
   },
 })
 
@@ -103,7 +107,7 @@ vim.opt.updatetime = 300
 -- TypeScript / JavaScript
 vim.lsp.config("ts_ls", {
   cmd = { "typescript-language-server", "--stdio" },
-  filetypes = { "javascript", "javascriptreact", "javascript.jsx", "typescript", "typescriptreact", "typescript.tsx" },
+  filetypes = { "javascript", "javascriptreact", "typescript", "typescriptreact" },
   root_markers = { "package.json", "tsconfig.json", ".git" },
   init_options = {
     preferences = {
@@ -199,3 +203,20 @@ vim.lsp.config("yamlls", {
   cmd = { "yaml-language-server", "--stdio" },
   filetypes = { "yaml" }
 })
+
+-- Rust
+vim.lsp.config('rust_analyzer', {
+  cmd = { "rust-analyzer" },
+  filetypes = { "rs", "rust" },
+  settings = {
+    ['rust-analyzer'] = {
+      check = {
+        command = 'clippy',
+      },
+      cargo = {
+        allFeatures = true,
+      },
+    },
+  },
+})
+vim.lsp.enable('rust_analyzer')
