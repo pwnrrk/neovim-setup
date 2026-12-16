@@ -71,6 +71,13 @@ local themes = {
       vim.cmd.colorscheme("nord")
     end,
   },
+  gruvbox = {
+    plugin = "gruvbox",
+    spec = { "ellisonleao/gruvbox.nvim", name = "gruvbox" },
+    apply = function()
+      vim.cmd.colorscheme("gruvbox")
+    end,
+  },
 }
 
 local current = read_theme()
