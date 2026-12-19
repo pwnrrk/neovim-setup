@@ -4,7 +4,6 @@ return {
   { "nvim-tree/nvim-tree.lua" },
   { "nvim-tree/nvim-web-devicons" },
   { "akinsho/bufferline.nvim" },
-  { "xiyaowong/transparent.nvim" },
   { "lukas-reineke/indent-blankline.nvim", main = "ibl", opts = {} },
   {
     'Bekaboo/dropbar.nvim',

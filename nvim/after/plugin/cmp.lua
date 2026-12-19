@@ -86,3 +86,7 @@ cmp.event:on(
   "confirm_done",
   cmp_autopairs.on_confirm_done()
 )
+
+-- Fix floating background
+vim.api.nvim_set_hl(0, "FloatBorder", { bg = "NONE" })
+vim.api.nvim_set_hl(0, "NormalFloat", { bg = "NONE" })
